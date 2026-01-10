@@ -1,12 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
-export default function DashboardPage() {
-  const { data: session, status } = useSession()
+function DashboardContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [showSuccess, setShowSuccess] = useState(false)
@@ -21,28 +19,6 @@ export default function DashboardPage() {
       }, 5000)
     }
   }, [searchParams, router])
-
-  useEffect(() => {
-    // Proteger rota: redirecionar para login se não autenticado
-    if (status === 'unauthenticated') {
-      router.push('/app/login')
-    }
-  }, [status, router])
-
-  if (status === 'loading') {
-    return (
-      <div className="min-h-screen bg-gray-lighter flex items-center justify-center">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red"></div>
-          <p className="mt-4 text-gray">Carregando...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (status === 'unauthenticated') {
-    return null // Redirecionamento em andamento
-  }
 
   return (
     <div className="min-h-screen bg-gray-lighter py-12">
@@ -76,7 +52,7 @@ export default function DashboardPage() {
         <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
           <div className="mb-8">
             <h1 className="text-4xl font-bold text-navy mb-2">
-              Bem-vindo, {session?.user?.name || 'Usuário'}!
+              Bem-vindo à Nova Solidum Finances!
             </h1>
             <p className="text-lg text-gray">
               Dashboard em construção
@@ -86,10 +62,6 @@ export default function DashboardPage() {
           <div className="border border-gray-lighter rounded-lg p-6 mb-6">
             <h2 className="text-xl font-semibold text-navy mb-4">Status da Conta</h2>
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-gray">Email:</span>
-                <span className="font-medium text-navy">{session?.user?.email}</span>
-              </div>
               <div className="flex items-center justify-between">
                 <span className="text-gray">Status do Cadastro:</span>
                 <span className="px-3 py-1 bg-green-500/10 text-green-700 rounded-full text-sm font-medium">
@@ -187,5 +159,20 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gray-lighter flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-red"></div>
+          <p className="mt-4 text-gray">Carregando...</p>
+        </div>
+      </div>
+    }>
+      <DashboardContent />
+    </Suspense>
   )
 }

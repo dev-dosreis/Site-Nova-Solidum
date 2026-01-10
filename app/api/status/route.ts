@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server'
 /**
  * API Route para health check e status dos serviços
  */
+export const dynamic = 'force-dynamic'
+
 export async function GET(request: NextRequest) {
   try {
     const startTime = Date.now()

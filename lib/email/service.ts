@@ -115,11 +115,11 @@ function formatOnboardingEmailBody(data: OnboardingData): string {
         <div class="section-title">📧 Dados da Conta</div>
         <div class="field">
           <span class="field-label">Email:</span>
-          <span class="field-value">${account.email || 'N/A'}</span>
+          <span class="field-value">${(account as any)?.email || 'N/A'}</span>
         </div>
         <div class="field">
           <span class="field-label">Telefone:</span>
-          <span class="field-value">${account.phone || 'N/A'}</span>
+          <span class="field-value">${(account as any)?.phone || 'N/A'}</span>
         </div>
       </div>
 

@@ -63,7 +63,7 @@ export default function DocumentsStep({ onNext, onBack }: DocumentsStepProps) {
         }
         return acc
       }, {} as Record<string, any>)
-      onboardingStorage.save({ documentsMetadata: fileMetadata, step: 4 })
+      onboardingStorage.save({ documents: fileMetadata, step: 4 })
       
       return updated
     })
