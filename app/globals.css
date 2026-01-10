@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy: #1a2744;
+    --color-navy-dark: #0f1721;
+    --color-navy-light: #243552;
+    --color-white: #ffffff;
+    --color-gray: #6b7280;
+    --color-gray-light: #f9fafb;
+    --color-gray-lighter: #f3f4f6;
+    --color-gray-dark: #374151;
+    --color-gray-darker: #1f2937;
+    --color-red: #dc2626;
+    --color-red-dark: #b91c1c;
+    --color-red-light: #ef4444;
+  }
+
+  body {
+    @apply bg-white text-navy font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Forçar fundo branco em todos os inputs e textareas */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="file"],
+textarea,
+select {
+  background-color: white !important;
+  color: #1a2744 !important;
+}
+
+/* Placeholder com cor mais clara */
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 0.7;
+}

@@ -24,4 +24,18 @@ Thumbs.db
 # Build
 dist/
 build/
+.next/
+out/
+
+# Next.js
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+.playwright/
+test-results/
+
+# Sentry
+.sentryclirc
 

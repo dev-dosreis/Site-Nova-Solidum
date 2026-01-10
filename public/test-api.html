@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste API Onboarding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #b91c1c;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Teste API Onboarding</h1>
+    
+    <button onclick="testAPI()">🧪 Testar API (com arquivos mock)</button>
+    
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>⏳ Testando...</p>';
+
+            try {
+                // Criar FormData com dados de teste
+                const formData = new FormData();
+
+                // Dados do formulário
+                const testData = {
+                    accountType: 'PF',
+                    account: {
+                        email: 'teste@teste.com',
+                        phone: '11999999999'
+                    },
+                    personalData: {
+                        accountType: 'PF',
+                        fullName: 'Teste da Silva',
+                        cpf: '12345678900',
+                        birthDate: '1990-01-01',
+                        rg: '123456789'
+                    },
+                    address: {
+                        cep: '01310-100',
+                        street: 'Av. Paulista',
+                        number: '1000',
+                        city: 'São Paulo',
+                        state: 'SP'
+                    }
+                };
+
+                formData.append('formData', JSON.stringify(testData));
+
+                // Criar arquivos mock (blobs vazios como teste)
+                const mockFile1 = new File(['teste frente'], 'rg-frente.jpg', { type: 'image/jpeg' });
+                const mockFile2 = new File(['teste verso'], 'rg-verso.jpg', { type: 'image/jpeg' });
+
+                formData.append('documentFront', mockFile1);
+                formData.append('documentBack', mockFile2);
+
+                console.log('📤 Enviando para API...');
+
+                // Enviar para API
+                const response = await fetch('/api/onboarding/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                console.log('📥 Resposta recebida:', response.status);
+
+                // Tentar parsear como JSON
+                const contentType = response.headers.get('content-type');
+                console.log('Content-Type:', contentType);
+
+                if (contentType && contentType.includes('application/json')) {
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        resultDiv.innerHTML = `
+                            <h2 class="success">✅ API Funcionando!</h2>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        `;
+                    } else {
+                        resultDiv.innerHTML = `
+                            <h2 class="error">⚠️ API retornou erro (esperado se validação falhar)</h2>
+                            <pre>${JSON.stringify(result, null, 2)}</pre>
+                        `;
+                    }
+                } else {
+                    const text = await response.text();
+                    resultDiv.innerHTML = `
+                        <h2 class="error">❌ API retornou HTML em vez de JSON!</h2>
+                        <p>Isso indica um erro no servidor.</p>
+                        <pre>${text.substring(0, 500)}...</pre>
+                    `;
+                }
+
+            } catch (error) {
+                console.error('Erro:', error);
+                resultDiv.innerHTML = `
+                    <h2 class="error">❌ Erro ao testar API</h2>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
